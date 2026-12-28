@@ -78,4 +78,4 @@ Con MySQL disponible, `.env` configurado y `schema.sql` aplicado, ejecuta desde 
 python -m unittest test_app -v
 ```
 
-La suite cubre registro, autenticación, creación/lectura/edición/eliminación de reservas y caminos de error. GitHub Actions inicia MySQL 8.0, aplica el esquema y ejecuta la suite en cada push y pull request.
+La suite cubre registro (incluyendo RUT y género), autenticación, creación/lectura/edición/eliminación de reservas y caminos de error. GitHub Actions inicia MySQL 8.0, aplica el esquema y ejecuta la suite en cada push y pull request.
