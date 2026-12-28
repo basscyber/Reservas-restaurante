@@ -1,5 +1,10 @@
 # 🍽️ EcoTech Solutions - Sistema de Gestión de Reservas de Restaurante
 
+> **Qué hace:** Aplicación Python de consola para gestionar clientes, cuentas y reservas de restaurante con MySQL.
+> **Arranque rápido:** configura MySQL, aplica `schema.sql` y crea `.env`; luego `python -m pip install -r requirements.txt` → `python app.py`.
+> **Qué demuestra:** Diseño orientado a objetos, repositorios, validación y hashing de contraseñas con bcrypt.
+
+
 **Asignatura:** Programación Orientada a Objetos Segura (TI3021)  
 **Unidad 2:** Implementación de Software Orientado a Objetos en Python  
 
