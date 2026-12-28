@@ -70,12 +70,14 @@ class AplicacionReservas:
     def registrarse(self):
         print("\n--- Registro ---")
         nombre = pedir("Nombre completo: ")
+        rut = pedir("RUT (ej. 12.345.678-5): ")
         correo = pedir("Correo: ")
         telefono = pedir("Teléfono: ")
+        genero = pedir("Género (1, 2 o 3): ")
         clave = pedir("Contraseña (mínimo 6 caracteres): ")
 
-        if not nombre or not correo or not clave:
-            print("[ERROR] Nombre, correo y contraseña son obligatorios.")
+        if not all((nombre, rut, correo, telefono, genero, clave)):
+            print("[ERROR] Nombre, RUT, correo, teléfono, género y contraseña son obligatorios.")
             return
         if "@" not in correo:
             print("[ERROR] El correo no tiene un formato válido.")
@@ -84,7 +86,7 @@ class AplicacionReservas:
             print("[ERROR] Ese correo ya está registrado. Inicia sesión.")
             return
 
-        cliente = Cliente(nombre, correo, telefono)
+        cliente = Cliente(nombre, correo, telefono, rut=rut, genero=genero)
         try:
             cliente.establecer_contrasena(clave)
         except ValueError as error:
