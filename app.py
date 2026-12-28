@@ -82,6 +82,9 @@ class AplicacionReservas:
         if "@" not in correo:
             print("[ERROR] El correo no tiene un formato válido.")
             return
+        if len(clave) < 6:
+            print("[ERROR] Mínimo 6 caracteres para la contraseña.")
+            return
         if self._clientes.buscar_por_correo(correo) is not None:
             print("[ERROR] Ese correo ya está registrado. Inicia sesión.")
             return
