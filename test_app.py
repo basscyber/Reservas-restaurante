@@ -31,6 +31,19 @@ def correo_unico():
     return f"test_{uuid.uuid4().hex[:8]}@mail.com"
 
 
+def rut_unico():
+    cuerpo = str(10_000_000 + (uuid.uuid4().int % 80_000_000))
+    suma = 0
+    multiplicador = 2
+    for digito in reversed(cuerpo):
+        suma += int(digito) * multiplicador
+        multiplicador = 2 if multiplicador == 7 else multiplicador + 1
+    resultado = 11 - (suma % 11)
+    digito_verificador = "0" if resultado == 11 else "K" if resultado == 10 else str(resultado)
+    cuerpo_formateado = f"{int(cuerpo):,}".replace(",", ".")
+    return f"{cuerpo_formateado}-{digito_verificador}"
+
+
 class PruebaBase(unittest.TestCase):
     """Pruebas que necesitan MySQL. Si no responde, se omiten con un aviso."""
 
@@ -61,7 +74,7 @@ class PruebaBase(unittest.TestCase):
     def registrar(self):
         correo = correo_unico()
         self.correos_creados.append(correo)
-        _, salida = self.correr(self.app.registrarse, "Persona Prueba", correo, "+56900000000", CLAVE)
+        _, salida = self.correr(self.app.registrarse, "Persona Prueba", rut_unico(), correo, "+56900000000", "1", CLAVE)
         self.assertIn("[OK] Cuenta creada", salida)
         return correo
 
@@ -88,7 +101,7 @@ class CaminoFelizTests(PruebaBase):
         self.correos_creados.append(correo)
 
         # 1. Registro
-        _, salida = self.correr(self.app.registrarse, "Luis Test", correo, "+56900000001", CLAVE)
+        _, salida = self.correr(self.app.registrarse, "Luis Test", rut_unico(), correo, "+56900000001", "1", CLAVE)
         self.assertIn("[OK] Cuenta creada", salida)
 
         # 2. Inicio de sesión
@@ -130,7 +143,7 @@ class CaminoFelizTests(PruebaBase):
         correo = correo_unico()
         self.correos_creados.append(correo)
         respuestas = [
-            "1", "Mario Test", correo, "+56900000002", CLAVE,  # Visitante: registrarse
+            "1", "Mario Test", rut_unico(), correo, "+56900000002", "1", CLAVE,  # Visitante: registrarse
             "2", correo, CLAVE,                                # Visitante: iniciar sesión
             "2", FECHA_FUTURA, "19:30", "3", "Mesa junto a la ventana",  # Cliente: nueva reserva
             "1",                                               # Cliente: ver reservas
@@ -159,22 +172,22 @@ class CaminoDeErrorTests(PruebaBase):
 
     def test_registro_con_correo_repetido(self):
         correo = self.registrar()
-        _, salida = self.correr(self.app.registrarse, "Otra Persona", correo, "+56900000003", "clave456")
+        _, salida = self.correr(self.app.registrarse, "Otra Persona", rut_unico(), correo, "+56900000003", "1", "clave456")
         self.assertIn("Ese correo ya está registrado", salida)
 
     def test_registro_con_clave_corta_no_guarda_nada(self):
         correo = correo_unico()
         self.correos_creados.append(correo)
-        _, salida = self.correr(self.app.registrarse, "Clave Corta", correo, "+56900000004", "123")
+        _, salida = self.correr(self.app.registrarse, "Clave Corta", rut_unico(), correo, "+56900000004", "1", "123")
         self.assertIn("Mínimo 6 caracteres", salida)
         self.assertIsNone(self.app._clientes.buscar_por_correo(correo))
 
     def test_registro_con_campos_vacios(self):
-        _, salida = self.correr(self.app.registrarse, "", "", "", "")
+        _, salida = self.correr(self.app.registrarse, "", "", "", "", "", "")
         self.assertIn("son obligatorios", salida)
 
     def test_registro_con_correo_sin_arroba(self):
-        _, salida = self.correr(self.app.registrarse, "Sin Arroba", "correo.malo", "+56900000005", CLAVE)
+        _, salida = self.correr(self.app.registrarse, "Sin Arroba", rut_unico(), "correo.malo", "+56900000005", "1", CLAVE)
         self.assertIn("formato válido", salida)
 
     # ----- Login -----
