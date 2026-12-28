@@ -22,7 +22,7 @@ class ClienteRepositorio(BaseRepositorio):
     def buscar_por_correo(self, correo):
         sql = """
             SELECT c.id_cliente, c.preferencias, c.puntos_fidelidad,
-                   u.id_usuario, u.nombre_completo, u.correo, u.telefono, u.contrasena
+                   u.id_usuario, u.rut, u.nombre_completo, u.correo, u.telefono, u.genero, u.contrasena
             FROM cliente c
             JOIN usuario u ON u.id_usuario = c.id_usuario
             WHERE u.correo = %s
@@ -34,6 +34,8 @@ class ClienteRepositorio(BaseRepositorio):
             nombre_completo=fila["nombre_completo"],
             correo=fila["correo"],
             telefono=fila["telefono"],
+            rut=fila["rut"],
+            genero=fila["genero"],
             contrasena=fila["contrasena"],  # ya es el hash bcrypt guardado en la BD
             preferencias=fila["preferencias"],
             puntos_fidelidad=fila["puntos_fidelidad"],
