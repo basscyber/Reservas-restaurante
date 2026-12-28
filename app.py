@@ -86,8 +86,8 @@ class AplicacionReservas:
             print("[ERROR] Ese correo ya está registrado. Inicia sesión.")
             return
 
-        cliente = Cliente(nombre, correo, telefono, rut=rut, genero=genero)
         try:
+            cliente = Cliente(nombre, correo, telefono, rut=rut, genero=genero)
             cliente.establecer_contrasena(clave)
         except ValueError as error:
             print(f"[ERROR] {error}")
