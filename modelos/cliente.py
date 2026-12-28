@@ -18,19 +18,14 @@ class Cliente(Usuario):
     ):
         super().__init__(
             nombre_completo,
+            rut,
             correo,
             telefono,
+            genero,
             contrasena=contrasena,
             id_usuario=id_usuario,
         )
-        self._rut = None
-        self._genero = None
         self._id_cliente = id_cliente
-
-        if rut is not None:
-            self.rut = rut
-        if genero is not None:
-            self.genero = genero
 
         self.preferencias = preferencias
         self.puntos_fidelidad = puntos_fidelidad
