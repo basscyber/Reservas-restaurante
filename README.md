@@ -1,7 +1,7 @@
 # 🍽️ EcoTech Solutions - Sistema de Gestión de Reservas de Restaurante
 
 > **Qué hace:** Aplicación Python de consola para gestionar clientes, cuentas y reservas de restaurante con MySQL.
-> **Arranque rápido:** copia `.env.example` a `.env`, prepara MySQL y aplica `schema.sql`; luego `python -m pip install -r requirements.txt` → `python app.py`.
+> **Arranque rápido:** prepara MySQL, copia `.env.example` a `.env` y aplica `schema.sql`; luego ejecuta `python -m pip install -r requirements.txt` → `python app.py`.
 > **Qué demuestra:** Diseño orientado a objetos, repositorios, validación y hashing de contraseñas con bcrypt.
 
 
@@ -69,6 +69,19 @@ Reservas-restaurante/
 └── .gitignore                  # Archivos excluidos del control de versiones
 
 ---
+
+## Ejecución
+
+1. Crea la base de datos aplicando `schema.sql` en MySQL.
+2. Copia `.env.example` como `.env` y ajusta host, puerto, base de datos y credenciales locales.
+3. Instala y ejecuta desde la raíz:
+
+```bash
+python -m pip install -r requirements.txt
+python app.py
+```
+
+El menú inicia el flujo de reservas. `main.py` es una demostración separada del flujo de empleados y autenticación con bcrypt; no es el punto de entrada del sistema de reservas.
 
 ## Pruebas automatizadas
 
