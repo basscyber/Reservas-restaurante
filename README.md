@@ -67,3 +67,15 @@ Reservas-restaurante/
 ├── requirements.txt            # Dependencias del proyecto
 ├── schema.sql                  # Script DDL de la base de datos MySQL
 └── .gitignore                  # Archivos excluidos del control de versiones
+
+---
+
+## Pruebas automatizadas
+
+Con MySQL disponible y la base preparada, ejecuta desde la raíz:
+
+```bash
+python -m unittest test_app -v
+```
+
+La suite cubre registro, autenticación y operaciones de reservas, además de caminos de error. Las pruebas se omiten si MySQL no responde; por eso un resultado omitido no equivale a una ejecución aprobada.
