@@ -190,6 +190,36 @@ class CaminoDeErrorTests(PruebaBase):
         _, salida = self.correr(self.app.registrarse, "Sin Arroba", rut_unico(), "correo.malo", "+56900000005", "1", CLAVE)
         self.assertIn("formato válido", salida)
 
+    def test_registro_con_rut_invalido_no_guarda_usuario(self):
+        correo = correo_unico()
+        self.correos_creados.append(correo)
+        _, salida = self.correr(
+            self.app.registrarse,
+            "RUT Inválido",
+            "12.345.678-0",
+            correo,
+            "+56900000006",
+            "1",
+            CLAVE,
+        )
+        self.assertIn("RUT Inválido", salida)
+        self.assertIsNone(self.app._clientes.buscar_por_correo(correo))
+
+    def test_registro_con_genero_invalido_no_guarda_usuario(self):
+        correo = correo_unico()
+        self.correos_creados.append(correo)
+        _, salida = self.correr(
+            self.app.registrarse,
+            "Género Inválido",
+            rut_unico(),
+            correo,
+            "+56900000007",
+            "9",
+            CLAVE,
+        )
+        self.assertIn("Género Inválido", salida)
+        self.assertIsNone(self.app._clientes.buscar_por_correo(correo))
+
     # ----- Login -----
 
     def test_login_con_clave_incorrecta(self):
